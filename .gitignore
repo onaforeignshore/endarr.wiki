@@ -1,0 +1,17 @@
+# macOS metadata
+.DS_Store
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+
+# Windows thumbnail cache
+Thumbs.db
+
+# Vim / Neovim swap files
+*.un~
+
+# Prettier config (development only)
+.prettierrc
+/.zed/
