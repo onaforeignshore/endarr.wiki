@@ -1,3 +1,5 @@
+Dashboard-and-Pages.md
+
 # Dashboard & Pages
 
 Endarr's WebUI provides a clean overview of your torrent lifecycle. Navigate using the left sidebar.
@@ -7,49 +9,54 @@ Endarr's WebUI provides a clean overview of your torrent lifecycle. Navigate usi
 The default page showing an overview of your system.
 
 - **Stat Cards** – Active torrents, grabs in the last 24h, deletions in the last 24h, and health status.
-- **Recent Activity** - A feed of recent grabs, imports, and deletions. Filterable by event type.
+- **Recent Activity** – A data table showing recent grabs, imports, and deletions with coloured status chips. Filterable by event type (Grabs, Imports, Deletions, Upgrade, Stall Strikes, Blacklist Additions, Malicious File Detections).
 - **System Status** – Shows which download and ARR clients are connected and whether the watchdog is running.
 - Configuration issues are displayed as a warning banner.
 
-## Torrents
+## Activity
 
-Displays all torrents tracked by Endarr.
+Click **Activity** in the sidebar to expand the sub-menu.
 
-- Filterable by status (active/deleted) and category.
-- Shows the torrent name, category, when it was added and imported.
-- Action buttons for deleting the torrent from the download client or adding it to the blacklist.
+### Queue
 
-## Grabs
+Shows only active torrents (those that have been matched to a grab and not yet deleted).
 
-All grab events received from ARR webhooks.
+- Table: Name, ARR, Size, State, Added.
+- Filter by ARR source (Radarr, Sonarr, Lidarr).
+- Action buttons for deleting torrents, marking them as imported, or adding them to the blacklist.
 
-- Filterable by ARR source.
-- Shows release title, media type, indexer, quality, size, and when it was grabbed.
-- Status badges indicate whether the grab is pending, matched to a torrent, or blacklisted.
+### History
 
-## Downloads
+A combined view of grabs, imports, deletions, upgrades, stall strikes, blacklist additions, and malicious file detections.
 
-Torrents that have been imported by ARR apps.
+- Table: Release Title, Status (coloured chip for each event type), ARR, Size, Date.
+- Filter by event type.
+- Click a row for a detail modal showing all available information.
 
-- Shows release title, category, import date, deletion date, reason for deletion, and current state.
-
-- The Current State column shows whether the torrent is still active or has been deleted.
-
-## Blacklist
+### Blacklist
 
 Releases that Endarr will ignore when a new grab is received.
 
-- Add entries manually with a release title, optional ARR target, reason, and expiry date.
+- Table: Release Title, ARR, Reason (coloured chip), Blocked At, Expires, Actions.
+- Add entries manually with a release title, optional ARR, reason, and expiry date.
 - Entries can be removed at any time.
 
 ## System
 
 Expands to show sub-pages.
 
-- Logs - View and download log files, clear logs.
+- Logs – View and download log files, clear logs.
 
 ## Settings
 
 Expands to show configuration sub-pages.
 
-- General, Torrent Handling, Upgrade Handling, Protection & Blocking, Integrations, Watchdog.
+- General, Torrent Handling, Upgrade Handling, Protection & Blocking, Integrations, Watchdog
+
+### Settings Toolbar
+
+All settings pages now use a unified toolbar at the top of the page.
+
+- Single **Save Changes** button that enables only when a setting has been modified.
+- **Show Hide Advanced** toggle – hides less commonly used options (e.g., Upload Amount, Minimum Seeders, Database Backup/Restore).
+- After a change, the toolbar shows "Save Changes" until you click it, and it will alert you if you try to leave the page without saving.

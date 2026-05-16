@@ -1,10 +1,12 @@
+Upgrade-Handling.md
+
 # Upgrade Handling
 
 When a better release (upgrade) is imported by an \*Arr, Endarr can manage the old torrent automatically based on your settings.
 
 ## Actions
 
-Three actions are available:
+    Three actions are available:
 
 | Action             | Description                                 |
 | ------------------ | ------------------------------------------- |
@@ -14,11 +16,11 @@ Three actions are available:
 
 ## Configuration
 
-In `config.yaml`:
+In config.yaml:
 
 ```yaml
 defaults:
-    upgrade_action: "move_category" # or "delete_immediate", "do_nothing"
+    upgrade_action: "move_category" # "delete_immediate", "do_nothing"
     upgrade_category: "upgraded" # used when action is "move_category"
 ```
 
@@ -28,7 +30,7 @@ Or through the WebUI (Settings → Upgrade Handling).
 
 You can override the global upgrade action for specific ARR instances. For example, you might want Radarr to move the old torrent to a special "movies-upgraded" category, while Sonarr just leaves them alone.
 
-Set these overrides in Settings → Upgrade Handling → ARR Overrides.
+Set these overrides in Settings — Upgrade Handling — ARR Overrides. The overrides are card-based (no separate button).
 
 ## Notes
 

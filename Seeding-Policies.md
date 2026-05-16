@@ -1,16 +1,18 @@
+Seeding-Policies.md
+
 # Seeding Policies
 
-Endarr enforces seeding policies to decide when a torrent should be deleted after it has been successfully imported. The policies apply only to imported torrents, and they are configured in the Successful Torrents section of your config or through the WebUI (Settings → Torrent Handling).
+Endarr enforces seeding policies to decide when a torrent should be deleted after it has been successfully imported. The policies apply only to imported torrents, and they are configured in the Successful Torrents section of your config or through the WebUI (Settings — Torrent Handling).
 
 ## Policy Modes
 
 Endarr has three policy modes:
 
-| Mode         | Description                                                                                                               |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| `None`       | Never automatically delete torrents. You can still delete them manually from the Torrents page.                           |
-| `Immediate`  | Delete the torrent right after it has been imported by the \*Arr. Useful if you don’t need to seed.                       |
-| `Calculated` | Delete the torrent when specified conditions are met. You choose whether **ANY** or **ALL** conditions must be satisfied. |
+| Mode       | Description                                                                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------------- |
+| None       | Never automatically delete torrents. You can still delete them manually from the Torrents page.                   |
+| Immediate  | Delete the torrent right after it has been imported by the \*Arr. Useful if you don’t need to seed.               |
+| Calculated | Delete the torrent when specified conditions are met. You choose whether ANY or ALL conditions must be satisfied. |
 
 ## Conditions
 
@@ -25,26 +27,26 @@ The **Any (OR)** and **All (AND)** radio buttons control whether only one condit
 
 ## Advanced Options
 
-These are hidden by default; click **Show Advanced Options** to reveal them.
+These are hidden by default; click **Show Advanced Options** in the toolbar to reveal them.
 
-| Option                  | Description                                                                                               |
-| ----------------------- | --------------------------------------------------------------------------------------------------------- |
-| Upload Amount           | Delete only after the torrent has uploaded this many bytes.                                               |
-| Minimum Seeders         | Delete only if the swarm currently has at least this many seeders.                                        |
-| Idle Timeout            | Delete if the torrent has had no upload activity for this duration (seconds or human-readable, e.g., 1h). |
-| No Availability Timeout | Delete if the torrent has had zero seeds and peers for this duration.                                     |
+| Option                  | Description                                                                                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Upload Amount           | Delete only after the torrent has uploaded this many bytes.                                                |
+| Minimum Seeders         | Delete only if the swarm currently has at least this many seeders.                                         |
+| Idle Timeout            | Delete if the torrent has had no upload activity for this duration (seconds or human-readable, e.g., "h"). |
+| No Availability Timeout | Delete if the torrent has had zero seeds and peers for this duration.                                      |
 
 ## Per-ARR Overrides
 
-You can create overrides that apply different policies to specific ARR instances. For example, you could set Radarr to use `Immediate` while Sonarr uses `Calculated` with a high ratio.
+You can create overrides that apply different policies to specific ARR instances. For example, you could set Radarr to use `Immediate` while Sonarr uses Calculated with a high ratio.
 
-> Overrides are configured under the ARR Overrides section of Torrent Handling.
+In the WebUI, navigate to Settings ↔ Torrent Handling ↔ ARR Overrides to configure them. You can add, edit, and delete overrides using the card-based interface.
 
 ## Per-Category Overrides
 
 You can also override policies based on the qBittorrent category of the torrent. This is useful for applying different seeding rules to 4K content versus HD.
 
-> Category overrides are defined in the `categories` section of your config.yaml.
+Category overrides are defined in the `categories` section of your config.yaml file.
 
 ## Strike System
 

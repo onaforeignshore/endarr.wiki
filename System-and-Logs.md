@@ -1,6 +1,6 @@
-# System & Logs
+System-and-Logs.md
 
-The System page provides access to log files and system controls.
+# System & Logs
 
 ## Log Files
 
@@ -21,9 +21,9 @@ Endarr writes logs to a rotating set of files in the `/data` directory.
 
 ## Restart and Shutdown
 
-The top bar menu (see the User icon) provides:
+The top bar menu (See the User icon) provides:
 
 - **Restart** – Restarts Endarr. In Docker, the container will be replaced by the restart policy.
-- **Shutdown** - Stops Endarr. Only available when Endarr is **not** running inside Docker (standalone installations).
+- **Shutdown** – Stops Endarr. Only available when Endarr is **not** running inside Docker (standalone installations).
 
 > Both actions require confirmation before executing.
