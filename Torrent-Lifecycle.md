@@ -66,5 +66,5 @@ Endarr tracks a torrent from the moment it is grabbed by an \*Arr until it is de
 | `stalled`             | Torrent was stalled and couldn’t be completed   |
 | `slow_download_speed` | Download speed fell below the minimum threshold |
 | `torrent_age`         | Torrent exceeded the maximum age                |
-| error_state`          | Torrent entered an error state                  |
+| `error_state`         | Torrent entered an error state                  |
 | `max_download_time`   | Exceeded the maximum download time              |
