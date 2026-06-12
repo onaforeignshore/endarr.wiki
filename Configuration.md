@@ -1,10 +1,8 @@
-Configuration.md
-
-# Configuration
+     # Configuration
 
 Endarr is configured through a single `config.yaml` file (the name doesn’t matter; it’s the mounted path that counts). The repository provides a fully commented [config.sample.yaml](https://github.com/onaforeignshore/endarr/blob/main/config.sample.yaml) that you can copy and edit.
 
-All time–based settings accept seconds or **human–readable strings** like `2h`, `90m`, `1d 3h`. They are always normalised to seconds internally. Progress values (`stalled_min_progress`) can be given as a fraction (0.0–1.0) or a percentage (>1).
+All time-based settings accept seconds or **human-readable strings** like `2h`, `90m`, `1d 3h`. They are always normalised to seconds internally. Progress values (`stalled_min_progress`) can be given as a fraction (0.0–1.0) or a percentage (>1).
 
 ## Sections
 
@@ -17,9 +15,12 @@ All time–based settings accept seconds or **human–readable strings** like `2
 - [Protection](#protection)
 - [Dangerous Extensions](#dangerous-extensions)
 - [Watchdog](#watchdog)
+- [Pending Imports Cleanup](#pending-imports-cleanup)
 - [UI Preferences](#ui-preferences)
 
 ## Arr Clients
+
+Each ARR client must have a unique `id` (URL-safe, e.g., `radarr_1`). This id is used in the webhook `arr_client` parameter when you have multiple instances of the same type.
 
 ```yaml
 arrs:
@@ -31,16 +32,14 @@ arrs:
       api_key: "your-radarr-api-key"
 ```
 
-Identifies an ARR application that will send webhooks to Endarr. You can add multiple ARR clients, each with a unique `id`.
-
-| Key       | Description                                 |
-| --------- | ------------------------------------------- |
-| `id`      | Unique identifier (used for overrides)      |
-| `type`    | radarr, sonarr, lidarr                      |
-| `name`    | Friendly name for the WebUI                 |
-| `enabled` | true, false                                 |
-| `url`     | ARR API URL (http:/., https://..)           |
-| `api_key` | API key from the ARR ( Settings ↔ General ) |
+| Key       | Description                                           |
+| --------- | ----------------------------------------------------- |
+| `id`      | Unique identifier (used for overrides and arr_client) |
+| `type`    | radarr, sonarr, lidarr                                |
+| `name`    | Friendly name for the WebUI                           |
+| `enabled` | true, false                                           |
+| `url`     | ARR API URL (url to the arr service)                  |
+| `api_key` | API key from the ARR (Settings ↔ General)             |
 
 ## Download Clients
 
@@ -56,46 +55,44 @@ download_clients:
       password: "your-password"
       use_ssl: false
       timeout_seconds: 10
-      # watchdog_interval: 900                # optional override
+      # watchdog_interval: 900     # optional override
 ```
 
-Each client is configured separately. Endarr supports multiple clients.
-
-| Key                 | Description                                                                 |
-| ------------------- | --------------------------------------------------------------------------- |
-| `id`                | Unique identifier (used for overrides)                                      |
-| `type`              | qbittorrent, transmission, deluge, rtorrent, utorrent, flood                |
-| `name`              | Friendly name for the WebUI                                                 |
-| `enabled`           | true, false                                                                 |
-| `host`              | Hostname, IP, or FQDN of the client                                         |
-| `port`              | Port number (defaults vary by client)                                       |
-| `username`          | Login username                                                              |
-| `password`          | Login password                                                              |
-| `use_ssl`           | Enable SSL for the connection: often not supported (SSL support is partial) |
-| `timeout_seconds`   | Request timeout                                                             |
-| `watchdog_interval` | Override the global watchdog interval (seconds)                             |
+| Key                 | Description                                                  |
+| ------------------- | ------------------------------------------------------------ |
+| `id`                | Unique identifier (used for overrides)                       |
+| `type`              | qbittorrent, transmission, deluge, rtorrent, utorrent, flood |
+| `name`              | Friendly name for the WebUI                                  |
+| `enabled`           | true, false                                                  |
+| `host`              | Hostname, IP, or FQDN of the client                          |
+| `port`              | Port number (defaults vary by client)                        |
+| `username`          | Login username                                               |
+| `password`          | Login password                                               |
+| `use_ssl`           | Enable SSL for the connection (often not supported)          |
+| `timeout_seconds`   | Request timeout                                              |
+| `watchdog_interval` | Override the global watchdog interval (seconds)              |
 
 ## Successful Torrents
+
+Legacy fields (`ratio_goal`, `seed_time_seconds`, `upload_amount_bytes`, `min_seeders`, `idle_seconds`, `no_availability_seconds`) are **deprecated** and have been removed from the default configuration. If your old config still contains them, Endarr shows a deprecation banner and offers a one-click migration that removes them while preserving comments.
+
+- Use the **Calculated** policy with conditions instead.
 
 ```yaml
 defaults:
     delete_policy: "none" # none | immediate | calculated
-    ratio_goal: 2.0
-    seed_time_seconds: 86400 # 24h
-    upload_amount_bytes: 0 # 0 = disabled
-    min_seeders: 0
-    idle_seconds: 3600 # 1h
-    no_availability_seconds: 7200 # 2h
+    operator: "any" # "any" (OR) or "all" (AND)
 ```
 
-** Policy Modes **
-| Policy | Behavior |
-|--------------|--------------------------------------------------|
-| `none` | Never automatically delete torrents |
-| `immediate` | Delete immediately after import |
-| `calculated` | Delete when conditions are met (AND/OR) |
+#### Policy Modes
 
-** Strike System **
+| Policy       | Description                                       |
+| ------------ | ------------------------------------------------- |
+| `none`       | Never automatically delete torrents               |
+| `immediate`  | Delete immediately after import                   |
+| `calculated` | Delete when specified conditions are met (AND/OR) |
+
+#### Strike System
 
 ```yaml
 defaults:
@@ -104,17 +101,15 @@ defaults:
     strike_blacklist: false
     policy_blacklist: false
     search_on_delete: false
-    require_all_conditions: false
 ```
 
-| Key                      | Description                                    |
-| ------------------------ | ---------------------------------------------- |
-| `strike_threshold`       | Number of consecutive stalls before action     |
-| `strike_action`          | Delete or ignore when threshold is reached     |
-| `strike_blacklist`       | Blacklist the release when deleted by strikes  |
-| `policy_blacklist`       | Blacklist the release when deleted by policy   |
-| `search_on_delete`       | Tell the ARR to search for a replacement       |
-| `require_all_conditions` | AND (true) or OR (false) for calculated policy |
+| Key                | Description                                   |
+| ------------------ | --------------------------------------------- |
+| `strike_threshold` | Number of consecutive stalls before action    |
+| `strike_action`    | Delete or ignore when threshold is reached    |
+| `strike_blacklist` | Blacklist the release when deleted by strikes |
+| `policy_blacklist` | Blacklist the release when deleted by policy  |
+| `search_on_delete` | Tell the ARR to search for a replacement      |
 
 ## Problematic Torrents
 
@@ -137,16 +132,12 @@ problematic_torrents:
     policy_blacklist: false
 ```
 
-Only enable the conditions you actually want. They apply to **any** torrent, not just successful imports.
-
 ## General Cleanup
 
 ```yaml
 general_cleanup:
-    torrent_age_days: 0 # 0 = disabled
+    torrent_age_days: 0 # 0 | disabled
 ```
-
-Delete torrents older than a number of days, regardless of their state.
 
 ## Upgrade Handling
 
@@ -156,8 +147,6 @@ defaults:
     upgrade_category: "upgraded" # Used when action is move_category
 ```
 
-When a better release is imported, Endarr can either delete the old torrent, move it to a different category, or don't touch it.
-
 ## Protection
 
 ```yaml
@@ -166,8 +155,6 @@ protection:
     categories: ["upgraded"]
     tracker_domains: ["*.private-tracker.org"]
 ```
-
-Torrents matching any of these rules will **never** be automatically deleted.
 
 ## Dangerous Extensions
 
@@ -181,8 +168,6 @@ dangerous_extensions:
     - ".ps1"
 ```
 
-Files with these extensions cause the torrent to be deleted immediately.
-
 ## Watchdog
 
 ```yaml
@@ -190,7 +175,13 @@ watchdog:
     interval_seconds: 900 # every 15 minutes
 ```
 
-How often Endarr polls the download client for updates. Per-client overrides are available in the download client config.
+## Pending Imports Cleanup
+
+Delete pending import records after this many hours (default 1). They are created when a Download webhook arrives before the torrent appears in the client.
+
+```yaml
+pending_imports_cleanup_hours: 1
+```
 
 ## UI Preferences
 
@@ -198,7 +189,7 @@ How often Endarr polls the download client for updates. Per-client overrides are
 ui_preferences:
     show_advanced: false
     hide_uncategorized_by_default: true
-    default_page_size: 50 # 6, 10, 50, etc. - accepts any number 5-250
+    default_page_size: 50 # 50, 100, 200 (or any number 5-250)
     confirm_data_deletion: true
     confirm_config_modification: true
     toast_duration_seconds: 5
