@@ -1,4 +1,4 @@
-     # Configuration
+# Configuration
 
 Endarr is configured through a single `config.yaml` file (the name doesn’t matter; it’s the mounted path that counts). The repository provides a fully commented [config.sample.yaml](https://github.com/onaforeignshore/endarr/blob/main/config.sample.yaml) that you can copy and edit.
 
