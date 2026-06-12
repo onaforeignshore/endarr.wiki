@@ -58,7 +58,7 @@ docker compose up -d
 
 ## 3. First-Run Setup
 
-Open the WebUI at `http://localhost:7070` (or your server’s IP | hostname).
+Open the WebUI at `http://localhost:7070` (or your server’s IP or hostname).
 
 Reason: you haven’t set an API key yet, the Dashboard will show an _onboarding banner_. Click **Set up now** to generate your API key and store it automatically.
 

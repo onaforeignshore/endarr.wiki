@@ -6,7 +6,7 @@ When a better release (upgrade) is imported by an \*Arr, Endarr can manage the o
 
 ## Actions
 
-    Three actions are available:
+Three actions are available:
 
 | Action             | Description                                 |
 | ------------------ | ------------------------------------------- |
@@ -24,7 +24,7 @@ defaults:
     upgrade_category: "upgraded" # used when action is "move_category"
 ```
 
-Or through the WebUI (Settings → Upgrade Handling).
+Or through the WebUI (**Settings → Upgrade Handling**).
 
 ## Per-ARR Overrides
 

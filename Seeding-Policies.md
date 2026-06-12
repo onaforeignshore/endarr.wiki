@@ -1,6 +1,6 @@
 # Seeding Policies
 
-Endarr enforces seeding policies to decide when a torrent should be deleted after it has been successfully imported. The policies apply only to imported torrents, and they are configured in the Successful Torrents section of your config or through the WebUI (`Settings → Torrent Handling`).
+Endarr enforces seeding policies to decide when a torrent should be deleted after it has been successfully imported. The policies apply only to imported torrents, and they are configured in the Successful Torrents section of your config or through the WebUI (**Settings → Torrent Handling**).
 
 ## Policy Modes
 

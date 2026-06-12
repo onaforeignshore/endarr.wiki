@@ -10,11 +10,11 @@ Protection rules ensure that specific torrents are never automatically deleted, 
 
 The following protection rules are available:
 
-| Rule                          | Description                                                                                     |
-| ----------------------------- | ----------------------------------------------------------------------------------------------- |
-| - `protected_tags`            | Torrents with any of these qBittorrent tags will never be automatically deleted.                |
-| - `protected_categories`      | Torrents in these qBittorrent categories will never be automatically deleted.                   |
-| - `protected_tracker_domains` | Torrents that track to these domains (wildcards supported) will never be automatically deleted. |
+| Rule                | Description                                                                                        |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| - `tags`            | Torrents with any of these qBittorrent tags will never be automatically deleted.                   |
+| - `categories`      | Torrents in these qBittorrent categories will never be automatically deleted.                      |
+| - `tracker_domains` | Torrents that announce to these domains (wildcards supported) will never be automatically deleted. |
 
 ## Blocking Dangerous Files
 

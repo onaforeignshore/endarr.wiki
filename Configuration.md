@@ -39,7 +39,7 @@ arrs:
 | `name`    | Friendly name for the WebUI                           |
 | `enabled` | true, false                                           |
 | `url`     | ARR API URL (url to the arr service)                  |
-| `api_key` | API key from the ARR (Settings ↔ General)             |
+| `api_key` | API key from the ARR (**Settings → General**)         |
 
 ## Download Clients
 

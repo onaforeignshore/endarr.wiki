@@ -1,6 +1,6 @@
 FAQ.md
 
-# FAQ
+# FAQ
 
 ## What is the purpose of the `category` field in Download Client configuration?
 
@@ -27,6 +27,6 @@ Check the following:
 
 The default policy is `None`, which means Endarr will **never** automatically delete any torrents. You must explicitly configure a deletion policy (Immediate, Calculated, or Problematic Torrent conditions) for Endarr to delete anything.
 
-## How do I back up my configuration>
+## How do I back up my configuration?
 
-Your configuration is stored in the file you mounted at `/app/config.yaml`. To back it up, simply copy that file from your host. The database (SQLite) can be backed up and restored from the WebUI under Settings ↔ General ↔ Database Maintenance.
+Your configuration is stored in the file you mounted at `/app/config.yaml`. To back it up, simply copy that file from your host. The database (SQLite) can be backed up and restored from the WebUI under **Settings → General → Database Maintenance**.

@@ -4,7 +4,7 @@ Endarr listens for webhook events from your *Arr apps to track torrents from gra
 
 ## Radarr
 
-1. Go to `Settings → Connect`.
+1. Go to **Settings → Connect**.
 2. Click the **[++]** button to add a new notification.
 3. Choose **Webhook** from the dropdown.
 4. Enter the following:
@@ -18,7 +18,7 @@ Endarr listens for webhook events from your *Arr apps to track torrents from gra
 
 ## Sonarr
 
-1. Go to `Settings → Connect`.
+1. Go to **Settings → Connect**.
 2. Click the **[++]** button to add a new notification.
 3. Choose **Webhook** from the dropdown.
 4. Enter the following:
@@ -32,7 +32,7 @@ Endarr listens for webhook events from your *Arr apps to track torrents from gra
 
 ## Lidarr
 
-1. Go to `Settings → Connect`.
+1. Go to **Settings → Connect**.
 2. Click the **[++]** button to add a new notification.
 3. Choose **Webhook** from the dropdown.
 4. Enter the following:

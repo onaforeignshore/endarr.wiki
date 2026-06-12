@@ -21,10 +21,10 @@ Endarr is a torrent lifecycle manager that sits between your \*Arr suite (Radarr
 ## Key Features
 
 - Supports 6 download clients – qBittorrent, Transmission, Deluge, RTorrent, UTorrent, Flood
-- Flexible seeding policies – ratio, seed time, upload amount, idle timeout, availability
+- Flexible seeding policies – ratio, seed time, upload amount, minimum seeders, idle timeout, availability
 - Upgrade handling – automatically replace old torrents when a better release is imported
 - Dangerous file detection – blocks and deletes torrents containing .exe, .scr, .lnk and more
 - Protection lists – prevent deletion based on tag, category, or tracker domain
-- Built-–in WebUI – monitor torrents, grabs, downloads, and blacklist
+- Built-in WebUI – monitor torrents, grabs, downloads, and blacklist
 
 Proceed to [Quick Start](Quick-Start) to get started.

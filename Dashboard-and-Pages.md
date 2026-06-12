@@ -58,5 +58,5 @@ Expands to show configuration sub-pages.
 All settings pages now use a unified toolbar at the top of the page.
 
 - Single **Save Changes** button that enables only when a setting has been modified.
-- **Show Hide Advanced** toggle – hides less commonly used options (e.g., Upload Amount, Minimum Seeders, Database Backup/Restore).
+- **Show Advanced Options** toggle – hides less commonly used options (e.g., Upload Amount, Minimum Seeders, Database Backup/Restore).
 - After a change, the toolbar shows "Save Changes" until you click it, and it will alert you if you try to leave the page without saving.
