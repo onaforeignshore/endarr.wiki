@@ -15,3 +15,7 @@ Thumbs.db
 # Prettier config (development only)
 .prettierrc
 /.zed/
+
+# Local tooling, shared with the sibling folders through a symlink
+# (scripts/commit.py -> ../endarr/scripts/commit.py)
+scripts/
