@@ -43,7 +43,7 @@ services:
         ports:
             - "7070:7070"
         volumes:
-            - ./config.yaml:/app/config.yaml:ro
+            - ./config.yaml:/app/config.yaml
             - ./data:/data
         environment:
             - LOG_LEVEL=INFO
@@ -51,11 +51,37 @@ services:
             - ENDARR_DATA_DIR=/data
 ```
 
+The example pulls the published image. To run your own build from
+source instead, clone and build, then change `image:` to
+`endarr:latest`:
+
+```bash
+git clone https://github.com/onaforeignshore/endarr.git
+cd endarr
+docker build -t endarr:latest .
+```
+
 Start the container:
 
 ```bash
 docker compose up -d
 ```
+
+### Behind a reverse proxy (optional)
+
+Endarr works as-is at `http://localhost:7070`. To reach it through a
+name and HTTPS, add one block to your `Caddyfile` and reload:
+
+```caddyfile
+endarr.home.lan {
+    reverse_proxy localhost:7070
+}
+```
+
+Keep `7070` published in compose — that is the port the proxy
+connects to. Traefik and nginx work too; the repository's
+[deployment.md](https://github.com/onaforeignshore/endarr/blob/main/deployment.md)
+shows both, including the `Host` header forwarding that CSRF requires.
 
 ## 3. First-Run Setup (API Key)
 
@@ -71,7 +97,7 @@ The Dashboard will show an _onboarding banner_. Click **Set up now**, paste the 
 
 > **Important:** There is deliberately no web page that hands out the API key — anyone on your network could fetch it. The key is only ever shown in the container log. If you lose it, delete the `webhook_key` line from config.yaml and restart the container to generate a new one.
 >
-> **Note:** the key must be written back to config.yaml, and the compose example above mounts that file read-only (`:ro`). Either drop `:ro` so the generated key persists, or set `webhook_key` yourself in the file — otherwise the key changes on every restart and every webhook URL breaks.
+> **Note:** mount `config.yaml` read-write — a read-only mount (`:ro`) stops the generated key being saved, so it changes on every restart and every webhook URL breaks. If you need a read-only mount, set `webhook_key` yourself in the file instead.
 
 ## 4. Connect Your \*Arr Apps
 
