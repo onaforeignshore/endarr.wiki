@@ -5,6 +5,23 @@ Endarr listens for webhook events from your *Arr apps to track torrents from gra
 > **Where do I get the key?** On first start Endarr generates an API key and prints it to the container log:
 > `docker logs endarr | grep "Generated new API key"`. It is the same key you pasted into the WebUI during onboarding. You can rotate it any time under **Settings → General → Reset API Key** (existing webhook URLs stop working until updated).
 
+## Which URL to use
+
+Each table below uses `http://endarr:7070/arr?apikey=your-secret-key`. That form works when your \*Arr apps and Endarr share a Docker network. Pick the row that matches your setup:
+
+| Setup                                         | URL                                                    |
+| --------------------------------------------- | ------------------------------------------------------ |
+| \*Arr and Endarr on the same Docker network   | `http://endarr:7070/arr?apikey=your-secret-key`        |
+| Endarr behind Caddy ([Quick Start](Quick-Start)) | `https://endarr.home.lan/arr?apikey=your-secret-key` |
+| \*Arr installed on the host                   | `http://<server-ip>:7070/arr?apikey=your-secret-key`   |
+
+Only the host changes: the path stays `/arr` and the key stays in the `apikey` query parameter, so you can switch setups by editing the URL in place.
+
+Two things worth knowing when a proxy is in front of Endarr:
+
+- Endarr's CSRF guard only rejects a state-changing request that arrives with a mismatched `Origin` header. \*Arr webhooks are server-to-server calls and never send `Origin`, so they pass through a proxy unchanged.
+- If your proxy puts the hostname behind authentication (forward auth, basic auth), exempt the `/arr` path — otherwise the \*Arr **Test** button gets a `401` from the proxy and never reaches Endarr. A plain `reverse_proxy` with no auth wrapper needs nothing.
+
 ## Radarr
 
 1. Go to **Settings → Connect**.
