@@ -39,7 +39,7 @@ They haven't. For security, Endarr never sends stored credentials to the browser
 
 ## Why are my `upload` or `seeders` conditions never triggering?
 
-Those triggers depend on fields some download clients don't expose. Each adapter hard-codes what its API cannot supply: uTorrent reports no cumulative upload, last activity or seeding time, so `upload`, `idle` and `time` never fire there; rTorrent reports no seeding time, so `time` never fires there. qBittorrent, Deluge, Transmission and Flood supply all three. Note also that `seeders` fires when the swarm has **drained** (seeds ≤ threshold) — if you meant "don't delete until seeded enough", use the `min_seeders` **guard** instead.
+Those triggers depend on fields some download clients don't expose. Each adapter hard-codes what its API cannot supply: uTorrent reports no cumulative upload, last activity or seeding time, so `upload`, `idle` and `time` never fire there; rTorrent and Flood report no seeding time, so `time` never fires there either. qBittorrent, Deluge and Transmission supply all three. Note also that `seeders` fires when the swarm has **drained** (seeds ≤ threshold) — if you meant "don't delete until seeded enough", use the `min_seeders` **guard** instead.
 
 ## How do I back up my configuration?
 
