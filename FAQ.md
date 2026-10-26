@@ -27,6 +27,20 @@ Check the following:
 
 The default policy is `None`, which means Endarr will **never** automatically delete any torrents. You must explicitly configure a deletion policy (Immediate, Calculated, or Problematic Torrent conditions) for Endarr to delete anything.
 
+## Where do I find my API key? Is there a page that shows it?
+
+On first start the key is printed to the container log: `docker logs endarr | grep "Generated new API key"`. There is deliberately **no** web page or unauthenticated API endpoint that returns the key — anyone on your network could fetch it and gain full control of your download clients. After onboarding, the browser remembers the key; the key is also visible under **Settings → General** (authenticated only) and can be rotated there.
+
+If you lose the key entirely: stop the container, delete the `webhook_key` line from config.yaml, and start again — a new key is generated and logged.
+
+## Why did my *Arr API keys / client passwords disappear from the settings page?
+
+They haven't. For security, Endarr never sends stored credentials to the browser — credential fields appear **empty** when you edit a client. Leave them blank and save to keep the stored values; only type something if you want to replace them.
+
+## Why are my `upload` or `seeders` conditions never triggering?
+
+Those triggers depend on fields some download clients don't expose. Each adapter hard-codes what its API cannot supply: uTorrent reports no cumulative upload, last activity or seeding time, so `upload`, `idle` and `time` never fire there; rTorrent reports no seeding time, so `time` never fires there. qBittorrent, Deluge, Transmission and Flood supply all three. Note also that `seeders` fires when the swarm has **drained** (seeds ≤ threshold) — if you meant "don't delete until seeded enough", use the `min_seeders` **guard** instead.
+
 ## How do I back up my configuration?
 
 Your configuration is stored in the file you mounted at `/app/config.yaml`. To back it up, simply copy that file from your host. The database (SQLite) can be backed up and restored from the WebUI under **Settings → General → Database Maintenance**.

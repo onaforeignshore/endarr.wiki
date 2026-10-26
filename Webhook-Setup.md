@@ -2,6 +2,9 @@
 
 Endarr listens for webhook events from your *Arr apps to track torrents from grab through to deletion. You need to add a webhook in each *Arr you want Endarr to work with.
 
+> **Where do I get the key?** On first start Endarr generates an API key and prints it to the container log:
+> `docker logs endarr | grep "Generated new API key"`. It is the same key you pasted into the WebUI during onboarding. You can rotate it any time under **Settings → General → Reset API Key** (existing webhook URLs stop working until updated).
+
 ## Radarr
 
 1. Go to **Settings → Connect**.

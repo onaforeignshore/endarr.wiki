@@ -74,9 +74,10 @@ download_clients:
 
 ## Successful Torrents
 
-Legacy fields (`ratio_goal`, `seed_time_seconds`, `upload_amount_bytes`, `min_seeders`, `idle_seconds`, `no_availability_seconds`) are **deprecated** and have been removed from the default configuration. If your old config still contains them, Endarr shows a deprecation banner and offers a one-click migration that removes them while preserving comments.
+Legacy fields (`ratio_goal`, `seed_time_seconds`, `upload_amount_bytes`, `min_seeders`, `idle_seconds`, `no_availability_seconds`) are **deprecated** and have been removed from the default configuration. If your old config still contains them, Endarr shows a deprecation banner and offers a one-click migration that converts them to the **Calculated** policy (below) while preserving comments:
 
-- Use the **Calculated** policy with conditions instead.
+- `ratio_goal`, `seed_time_seconds`, `idle_seconds`, `no_availability_seconds` become **trigger conditions**.
+- `min_seeders` and `upload_amount_bytes` become **guards** – deletion is only allowed once those thresholds are reached, exactly as they behaved before (they were never "delete when" triggers).
 
 ```yaml
 defaults:
@@ -91,6 +92,66 @@ defaults:
 | `none`       | Never automatically delete torrents               |
 | `immediate`  | Delete immediately after import                   |
 | `calculated` | Delete when specified conditions are met (AND/OR) |
+
+#### Calculated Policy (`deletion_rules`)
+
+Usually edited in the WebUI (**Settings → Torrent Handling**), but you can write it by hand:
+
+```yaml
+defaults:
+    delete_policy: "calculated"
+    deletion_rules:
+        operator: "any" # "any" (OR) or "all" (AND) across the trigger conditions
+        conditions: # triggers – when met (per operator), the torrent is deleted
+            - type: "ratio"
+              threshold: 2.0
+            - type: "time"
+              threshold: 86400
+        guards: # constraints – deletion is ALLOWED only when ALL guards are met
+            - type: "min_seeders"
+              threshold: 5
+            - type: "min_upload"
+              threshold: 1073741824
+```
+
+| Condition type   | Meaning                                    | Fires when                     |
+| ---------------- | ------------------------------------------ | ------------------------------ |
+| `ratio`          | Share ratio reached                        | ratio ≥ threshold              |
+| `time`           | Seeded long enough                         | seeding time ≥ threshold (s)   |
+| `idle`           | No longer uploading                        | upload speed 0 and idle ≥ threshold (s) |
+| `availability`   | No seeds or peers for a while              | 0 seeds+peers for ≥ threshold (s) |
+| `upload`         | Uploaded enough data                       | uploaded ≥ threshold (bytes)   |
+| `seeders`        | Swarm has drained                          | connected seeds ≤ threshold    |
+| `min_seeders`    | **Guard only** – don't delete while swarm is healthy | seeds ≥ threshold     |
+| `min_upload`     | **Guard only** – don't delete before enough upload   | uploaded ≥ threshold (bytes) |
+
+A torrent is deleted when the **conditions** are met (per `operator`) **and** every **guard** passes. Guards also apply to the `immediate` policy and to per-ARR/per-category overrides that declare them.
+
+#### Policy Overrides
+
+Policies resolve in order: global **defaults** → per-ARR override (`arrs_overrides.deletion`, matched by ARR `id`) → per-category override (`categories.<name>`). The first matching ARR override wins; category rules are merged on top and win on conflicting keys.
+
+```yaml
+arrs_overrides:
+    deletion:
+        - arr_id: radarr_1
+          enabled: true
+          delete_policy: "calculated"
+          deletion_rules:
+              operator: "all"
+              conditions:
+                  - type: "ratio"
+                    threshold: 5.0
+
+categories:
+    4k:
+        delete_policy: "calculated"
+        deletion_rules:
+            operator: "any"
+            conditions:
+                - type: "ratio"
+                  threshold: 8.0
+```
 
 #### Strike System
 

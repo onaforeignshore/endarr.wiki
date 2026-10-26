@@ -23,9 +23,10 @@ wget https://raw.githubusercontent.com/onaforeignshore/endarr/main/config.sample
 
 Edit config.yaml and set:
 
-- `webhook_key` | a strong random string (used in webhook URLs)
 - At least one ARR client under `arrs` | uncomment the Radarr example and fill your URL and API key
 - At least one download client under `download_clients` | uncomment the qBittorrent example and fill your credentials
+
+> **API key:** you do not need to set `webhook_key` yourself. On first start, Endarr generates a secure random key and prints it to the container log (see step 3). If you prefer to choose your own key, set `webhook_key` in config.yaml before first start — nothing is logged, and onboarding asks you to paste that key instead.
 
 All other sections are commented out. Leave them for now unless you know you need them. You can always adjust settings later through the WebUI.
 
@@ -56,13 +57,21 @@ Start the container:
 docker compose up -d
 ```
 
-## 3. First-Run Setup
+## 3. First-Run Setup (API Key)
 
 Open the WebUI at `http://localhost:7070` (or your server’s IP or hostname).
 
-Reason: you haven’t set an API key yet, the Dashboard will show an _onboarding banner_. Click **Set up now** to generate your API key and store it automatically.
+On first start, Endarr generated a secure random API key and printed it to the container log. Retrieve it with:
 
-> **Important:** All API requests (including webhooks from \*Arr apps) are rejected until you generate an API key. The onboarding flow walks you through this.
+```bash
+docker logs endarr | grep "Generated new API key"
+```
+
+The Dashboard will show an _onboarding banner_. Click **Set up now**, paste the key from the log, and the WebUI stores it in your browser. The same key is used in your *Arr webhook URLs.
+
+> **Important:** There is deliberately no web page that hands out the API key — anyone on your network could fetch it. The key is only ever shown in the container log. If you lose it, delete the `webhook_key` line from config.yaml and restart the container to generate a new one.
+>
+> **Note:** the key must be written back to config.yaml, and the compose example above mounts that file read-only (`:ro`). Either drop `:ro` so the generated key persists, or set `webhook_key` yourself in the file — otherwise the key changes on every restart and every webhook URL breaks.
 
 ## 4. Connect Your \*Arr Apps
 
@@ -70,5 +79,5 @@ See the [Webhook Setup](Webhook-Setup) page for step-by-step instructions for Ra
 
 ## 5. Configure Your Settings
 
-All configuration is done through the WebUI. Navigate to Settings &rarr; General to review your API key, log level, and database backup/restore.
-Use the other settings pages (Torrent Handling, Upgrade Handling, Protection & Blocking, Integrations, Watchdog) to fine-tune your seeding policies.
+All configuration is done through the WebUI. Navigate to Settings &rarr; General to review your log level and database backup/restore.
+Use the other settings pages (Torrent Handling, Upgrade Handling, Protection & Blocking, Integrations, Watchdog) to fine-tune your seeding policies. Your *Arr API keys and download client passwords are never sent to the browser — leave credential fields blank when editing to keep the stored values.
