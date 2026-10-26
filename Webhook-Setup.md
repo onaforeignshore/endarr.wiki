@@ -76,6 +76,16 @@ http://endarr:7070/arr?apikey=your-secret-key&arr_client=radarr_4k
 
 If you have only one instance of each ARR type, you can omit the parameter - Endarr will continue to work as before.
 
+## Blacklisted grabs
+
+When a Grab event's release title matches an entry in Endarr's
+blacklist, Endarr refuses the grab and discards it in the *Arr as
+well: it matches the event's `downloadId` to the *Arr queue item and
+calls the queue blocklist API, which removes the download from your
+client and blocklists the release. If the item has already left the
+queue (imported or removed by hand), there is nothing left to reject
+and Endarr logs a warning instead.
+
 ## Testing the Connection
 
 Click **Test** in the webhook configuration dialog. Endarr will respond with a success message if the API key is correct and the URL is reachable.
