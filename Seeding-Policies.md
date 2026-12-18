@@ -46,6 +46,43 @@ You can also override policies based on the qBittorrent category of the torrent.
 
 Category overrides are defined in the `categories` section of your config.yaml file.
 
+## Per-Tracker Overrides
+
+You can apply different deletion policies per tracker domain. This is useful for private trackers that require a minimum seed ratio or seed time before you delete a torrent (hit-and-run guards).
+
+Per-tracker overrides are defined in the `tracker_overrides.deletion` section of your config.yaml file. Wildcard domains are supported (e.g. `*.what.cd`).
+
+Resolution order: defaults → per-ARR override → per-tracker override → per-category override. The category override still wins on conflict.
+
+Example:
+
+```yaml
+tracker_overrides:
+  deletion:
+    - tracker_domain: "*.what.cd"
+      enabled: true
+      delete_policy: "calculated"
+      deletion_rules:
+        operator: "all"
+        conditions:
+          - type: "ratio"
+            threshold: 2.0
+        guards:
+          - type: "ratio"
+            threshold: 1.0
+          - type: "time"
+            threshold: 86400
+```
+
+### Hit-and-Run Guards
+
+A **guard** is a condition that must be satisfied before deletion is allowed, even when the trigger conditions are met. To avoid hit-and-run warnings on private trackers, put `ratio` or `time` conditions in the `guards` list:
+
+- `ratio` guard: allow deletion only once the torrent has reached this ratio.
+- `time` guard: allow deletion only once the torrent has seeded for this many seconds.
+
+These reuse the same condition types as the triggers; placing them in `guards` changes their meaning from "delete when met" to "allow deletion only when met".
+
 ## Strike System
 
 The strike system is separate from the policy modes. It applies when a torrent is consistently stalled (also a condition controlled by the Problematic Torrents section).
