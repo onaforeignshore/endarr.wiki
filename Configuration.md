@@ -143,6 +143,10 @@ arrs_overrides:
               conditions:
                   - type: "ratio"
                     threshold: 5.0
+          ignored_error_messages: []
+          # Any problematic_torrents key can also be overridden here, e.g.
+          # error_state_enabled: true
+          # max_download_time_hours: 24
 
 categories:
     4k:
