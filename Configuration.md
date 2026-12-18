@@ -277,6 +277,18 @@ watchdog:
     interval_seconds: 900 # every 15 minutes
 ```
 
+## Retry
+
+```yaml
+retry:
+    arr_retries: 3
+    arr_base_delay: 0.5
+    arr_factor: 2.0
+    watchdog_retries: 2
+    watchdog_base_delay: 1.0
+    watchdog_factor: 2.0
+```
+
 ## Pending Imports Cleanup
 
 Delete pending import records after this many hours (default 1). They are created when a Download webhook arrives before the torrent appears in the client.
