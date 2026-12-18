@@ -40,7 +40,7 @@ When an \*Arr imports a download, a webhook event updates the torrent.
 
 The watchdog checks whether the seeding policy has been met.
 
-- For **Immediate** policy: the torrent is deleted right after import.
+- For **Immediate** policy: the torrent is deleted right after import, without triggering a replacement search or blocklisting the release.
 - For **Calculated** policy: the watchdog checks seeding conditions (ratio, time, idle, availability) and deletes when they are met.
 - The **Strike System** also applies: stalled torrents accumulate strikes and are deleted when the threshold is reached.
 - Protected torrents (tags, categories, tracker domains) are never automatically deleted.
