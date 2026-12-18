@@ -210,6 +210,7 @@ problematic_torrents:
     slow_speed_kb: 10 # KB/s
     slow_speed_duration: 300 # 5m
     error_state_enabled: false
+    ignored_error_messages: [] # Error text substrings to ignore (case-insensitive)
     max_download_time_hours: 0
     search_on_delete: false
     policy_blacklist: false
