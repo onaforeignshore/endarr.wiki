@@ -21,7 +21,7 @@ Click **Activity** in the sidebar to expand the sub-menu.
 
 Shows only active torrents (those that have been matched to a grab and not yet deleted).
 
-- Table: Name, ARR, Size, State, Added.
+- Table: Name, ARR, Size, State, Added. (Columns are sortable, including by ARR.)
 - Filter by ARR source (Radarr, Sonarr, Lidarr).
 - Action buttons for deleting torrents, marking them as imported, or adding them to the blacklist.
 
