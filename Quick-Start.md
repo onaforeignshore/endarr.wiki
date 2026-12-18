@@ -95,6 +95,8 @@ docker logs endarr | grep "Generated new API key"
 
 The Dashboard will show an _onboarding banner_. Click **Set up now**, paste the key from the log, and the WebUI stores it in your browser. The same key is used in your *Arr webhook URLs.
 
+> **Using another address?** The browser saves the key for one address only (scheme, host name and port). If you also open Endarr through a reverse-proxy host name, a LAN IP address, or HTTPS instead of HTTP, that address has its own storage and shows **No API key configured** again. Paste the key once there, or open `https://<your-endarr-host>/ui?apikey=<key>` once; the page saves the key and removes it from the URL. Do not bookmark or share a link that contains the key.
+
 > **Important:** There is deliberately no web page that hands out the API key — anyone on your network could fetch it. The key is only ever shown in the container log. If you lose it, delete the `webhook_key` line from config.yaml and restart the container to generate a new one.
 >
 > **Note:** mount `config.yaml` read-write — a read-only mount (`:ro`) stops the generated key being saved, so it changes on every restart and every webhook URL breaks. If you need a read-only mount, set `webhook_key` yourself in the file instead.

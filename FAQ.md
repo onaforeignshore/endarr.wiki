@@ -33,6 +33,10 @@ On first start the key is printed to the container log: `docker logs endarr | gr
 
 If you lose the key entirely: stop the container, delete the `webhook_key` line from config.yaml, and start again — a new key is generated and logged.
 
+## Why does another address say "No API key configured"?
+
+The WebUI saves the key in your browser's local storage. Browsers keep that storage separate for each address: a different host name (for example `endarr.home.lan` vs `endarr.simpati.co.place` vs the server's IP), a different port, or a switch from HTTP to HTTPS counts as a new address. The key is not lost. Paste it once at the new address, or open `https://<your-endarr-host>/ui?apikey=<key>` once there; the WebUI saves it and removes it from the URL. Use **Settings → General** on an address that already works to see the key. This is expected: the key is never fetched from the server without authentication.
+
 ## Why did my *Arr API keys / client passwords disappear from the settings page?
 
 They haven't. For security, Endarr never sends stored credentials to the browser — credential fields appear **empty** when you edit a client. Leave them blank and save to keep the stored values; only type something if you want to replace them.
