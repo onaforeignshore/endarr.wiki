@@ -14,6 +14,7 @@ All time-based settings accept seconds or **human-readable strings** like `2h`, 
 - [Upgrade Handling](#upgrade-handling)
 - [Protection](#protection)
 - [Dangerous Extensions](#dangerous-extensions)
+- [Dry Run / Test Mode](#dry-run--test-mode)
 - [Watchdog](#watchdog)
 - [Pending Imports Cleanup](#pending-imports-cleanup)
 - [UI Preferences](#ui-preferences)
@@ -228,6 +229,20 @@ dangerous_extensions:
     - ".vbs"
     - ".ps1"
 ```
+
+## Dry Run / Test Mode
+
+Validate your policies without changing anything. When `dry_run` is true the watchdog logs what it **would** delete (idle, availability, slow speed, stalled strikes, policy, age, error state, malicious) but performs no deletions, blocklisting, searches or category moves.
+
+```yaml
+dry_run: false
+dry_run_track_state: false
+```
+
+| Key                    | Description                                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `dry_run`              | When true, log deletion decisions but take no destructive action                                                 |
+| `dry_run_track_state`  | When true (only meaningful with `dry_run: true`), still track stall strikes and speed-below-threshold timestamps so speed-threshold and stalled-strike deletions can be reported. State is mutated but nothing is deleted. Default false keeps validation fully read-only. |
 
 ## Watchdog
 
