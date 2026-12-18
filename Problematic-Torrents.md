@@ -14,7 +14,7 @@ Each condition has an enable checkbox and optional parameters. When enabled, the
 | No Availability             | Delete the torrent if it has had no seeds and no peers for the specified duration. | Availability Timeout (e.g, "2h")        |
 | Stalled Download Cleanup    | Delete torrents that are stuck at low progress and accumulate strikes.             | Min Age, Min Progress, Strike Threshold |
 | Slow Download Speed Cleanup | Delete torrents that have been downloading below a minimum speed for too long.     | Min Speed (KB/s), Max Duration          |
-| Error State                 | Delete torrents immediately when they enter an error state.                        | No parameters                           |
+| Error State                 | Move torrents to a "problematic" category and keep their files when they enter an error state (non-destructive). | No parameters                           |
 
 ## Post-Deletion Actions
 

@@ -49,7 +49,7 @@ The watchdog checks whether the seeding policy has been met.
 
 When a torrent is deleted:
 
-- The torrent is removed from the download client (with optional file deletion).
+- The torrent is removed from the download client (with optional file deletion). Error-state torrents are an exception: they are moved to a "problematic" category and their files are kept.
 - The deletion is recorded with a reason (policy met, upgraded, stalled strikes, malicious, manual).
 - Optionally, a new search can be triggered in the \*Arr to find a replacement.
 - Optionally, the release can be added to the blacklist.
