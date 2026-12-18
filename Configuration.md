@@ -173,6 +173,19 @@ defaults:
 | `policy_blacklist` | Blacklist the release when deleted by policy  |
 | `search_on_delete` | Tell the ARR to search for a replacement      |
 
+#### Import Mode
+
+```yaml
+defaults:
+    import_mode: "auto"  # copy | move | auto
+```
+
+| Value  | Meaning                                                                                          |
+| ------ | ------------------------------------------------------------------------------------------------ |
+| `copy` | *Arr copies files into the media folder; the torrent keeps seeding and normal seeding policy applies |
+| `move` | *Arr moves files out of the download folder; the torrent is deleted right after import (with search/blocklist if configured) |
+| `auto` | Endarr detects whether the files are still present after import and treats it as `move` or `copy` accordingly (default) |
+
 ## Problematic Torrents
 
 ```yaml

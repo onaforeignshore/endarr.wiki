@@ -91,3 +91,13 @@ The strike system is separate from the policy modes. It applies when a torrent i
 - Strike Action: What to do when the threshold is reached (`Delete` or `Ignore`).
 - Optionally blacklist the release when deleted by strikes.
 - Optionally trigger a search for a replacement.
+
+## Import Mode
+
+`import_mode` (global `defaults` or per-ARR override) tells Endarr how *Arr imports files:
+
+- `copy`: files stay in the download folder; the torrent keeps seeding and normal policy applies.
+- `move`: files leave the download folder; the torrent is deleted right after import, triggering search and blocklist if configured.
+- `auto` (default): Endarr checks whether the files are still present after import and treats it as `move` or `copy`.
+
+Use `move` only when your *Arr is configured to move (not copy) imports.
