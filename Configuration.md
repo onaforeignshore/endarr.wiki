@@ -186,6 +186,14 @@ defaults:
 | `move` | *Arr moves files out of the download folder; the torrent is deleted right after import (with search/blocklist if configured) |
 | `auto` | Endarr detects whether the files are still present after import and treats it as `move` or `copy` accordingly (default) |
 
+## Safety
+
+```yaml
+max_deletable_percentage: 0   # 0 = disabled
+```
+
+Maximum percentage of torrents that may be deleted in a single watchdog cycle. Helps prevent mass deletion from a bad policy or a transient tracker outage. `0` disables the cap.
+
 ## Problematic Torrents
 
 ```yaml
