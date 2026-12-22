@@ -19,7 +19,7 @@ The watchdog checks the download client for new torrents.
 - When a new torrent appears, Endarr tries to match it to a recent grab.
 - Matching uses normalised release titles to account for formatting differences.
 - Once matched, the grab status changes to **Matched**.
-- Unmatched torrents are marked ignored but are re-checked periodically if their name updates.
+- Unmatched torrents are marked ignored but are re-checked periodically if their name updates. A re-match only happens when the grab is not already linked to another download; otherwise the torrent stays ignored.
 
 ## 3. Monitoring
 
@@ -44,6 +44,7 @@ The watchdog checks whether the seeding policy has been met.
 - For **Calculated** policy: the watchdog checks seeding conditions (ratio, time, idle, availability) and deletes when they are met.
 - The **Strike System** also applies: stalled torrents accumulate strikes and are deleted when the threshold is reached.
 - Protected torrents (tags, categories, tracker domains) are never automatically deleted.
+- Ignored (still unmatched) torrents that have been imported are handled the same way: they follow the import-completed deletion flow (immediate / move / auto), honoring dry-run and the safety cap.
 
 ## 6. Deletion
 
