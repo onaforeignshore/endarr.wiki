@@ -17,7 +17,7 @@ A release is sent to Endarr via webhook when an \*Arr grabs it.
 The watchdog checks the download client for new torrents.
 
 - When a new torrent appears, Endarr tries to match it to a recent grab.
-- Matching uses normalised release titles to account for formatting differences.
+- Matching uses normalised release titles to account for formatting differences, including dashes, scene groups, and emojis.
 - Once matched, the grab status changes to **Matched**.
 - Unmatched torrents are marked ignored but are re-checked periodically if their name updates. A re-match only happens when the grab is not already linked to another download; otherwise the torrent stays ignored.
 - An ignored torrent can be linked to a matching grab manually from the queue with "Claim matching grab". This only succeeds when that grab's previous owner is already deleted or imported, so two active torrents never share one grab.
