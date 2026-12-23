@@ -21,6 +21,7 @@ The watchdog checks the download client for new torrents.
 - Once matched, the grab status changes to **Matched**.
 - Unmatched torrents are marked ignored but are re-checked periodically if their name updates. A re-match only happens when the grab is not already linked to another download; otherwise the torrent stays ignored.
 - An ignored torrent can be linked to a matching grab manually from the queue with "Claim matching grab". This only succeeds when that grab's previous owner is already deleted or imported, so two active torrents never share one grab.
+- If no local grab matches, Endarr can also check the matching *Arr download queue for a release with the same title. Queue items are shown as candidates for confirmation before anything is linked.
 
 ## 3. Monitoring
 
