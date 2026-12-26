@@ -2,7 +2,7 @@ Dashboard-and-Pages.md
 
 # Dashboard & Pages
 
-Endarr's WebUI provides a clean overview of your torrent lifecycle. Navigate using the left sidebar.
+Endarr's WebUI provides a clean overview of your torrent lifecycle. Navigate using the left sidebar. On small screens, the sidebar becomes a hamburger menu.
 
 ## Dashboard
 
